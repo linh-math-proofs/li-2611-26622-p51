@@ -1,0 +1,204 @@
+\documentclass[reqno]{amsart}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools,microtype}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\setlist{topsep=3pt,itemsep=2pt,parsep=0pt}
+\setlength{\emergencystretch}{1.5em}
+\hypersetup{
+  pdftitle={A Divergent-Series Counterexample to the Shrinking Pyjama Problem},
+  pdfauthor={Linh V. H. Le}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\newcommand{\RePt}{\operatorname{Re}}
+
+\title[A Counterexample to the Shrinking Pyjama Problem]{A Divergent-Series Counterexample to the Shrinking Pyjama Problem}
+\author{Linh V. H. Le}
+\email{vhlinhle@gmail.com}
+\date{December 2026}
+\subjclass[2020]{52C15, 42A05, 11J71}
+
+\begin{document}
+
+\begin{abstract}
+In Section~5 of \emph{Quasipolynomial pyjamas} (\texttt{arXiv:2611.26622}), Sida Li asked (Problem~5.1) whether for every sequence $(\varepsilon_n)_{n=1}^\infty$ of positive real numbers with $\sum_{n=1}^\infty \varepsilon_n = \infty$, there exists a finite set $\{\psi_1, \dots, \psi_N\}$ of unit-norm complex numbers whose rotated pyjama stripes $E_{\psi_n}(\varepsilon_n)$ cover $\mathbb{C}$. We answer this question in the negative by constructing a positive non-increasing sequence $(\varepsilon_n)_{n=1}^\infty$ with $\sum_{n=1}^\infty \varepsilon_n = \infty$ such that $\bigcup_{n=1}^N E_{\psi_n}(\varepsilon_n) \ne \mathbb{C}$ for every $N \ge 1$ and every choice of unit-norm directions $\psi_1, \dots, \psi_N \in \mathbb{C}$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and main result}
+
+For $\varepsilon > 0$ and a unit-norm complex number $\theta \in S^1 := \{w \in \mathbb{C} : |w| = 1\}$, the rotated \emph{pyjama stripe}~\cite[Section~1]{Li26} is the open $1$-periodic strip grid
+\[
+  E_\theta(\varepsilon) \;:=\; \bigl\{z \in \mathbb{C} : \exists k \in \mathbb{Z},\; |\RePt(\theta z) - k| < \varepsilon\bigr\}.
+\]
+In~\cite[Section~5, Problem~5.1]{Li26}, Sida Li asked whether every sequence $(\varepsilon_n)_{n=1}^\infty$ of positive real numbers with $\sum_{n=1}^\infty \varepsilon_n = \infty$ admits an integer $N \ge 1$ and a finite set $\{\psi_1, \dots, \psi_N\} \subset S^1$ such that $\bigcup_{n=1}^N E_{\psi_n}(\varepsilon_n) = \mathbb{C}$. (As observed in~\cite[Section~5]{Li26}, countably infinitely many rotations always suffice.)
+
+\begin{theorem}\label{thm:main}
+Define recursively $K_0 := 0$ and, for each integer $r \ge 1$,
+\[
+  n_r \;:=\; 2^r \cdot 9^{K_{r-1}}, \qquad K_r \;:=\; K_{r-1} + n_r, \qquad \delta_r \;:=\; \frac{1}{24 n_r}.
+\]
+Define $(\varepsilon_n)_{n=1}^\infty$ by setting $\varepsilon_n := \delta_r$ for $K_{r-1} < n \le K_r$. Then $(\varepsilon_n)_{n=1}^\infty$ is a non-increasing sequence of positive real numbers with $\sum_{n=1}^\infty \varepsilon_n = \infty$, and for every integer $N \ge 1$ and every tuple $(\psi_1, \dots, \psi_N) \in (S^1)^N$,
+\[
+  \bigcup_{n=1}^N E_{\psi_n}(\varepsilon_n) \;\ne\; \mathbb{C}.
+\]
+In particular, Problem~5.1 of~\cite{Li26} has a negative answer.
+\end{theorem}
+
+\noindent\textbf{Proof overview.}
+For each block $r$ we have $n_r \delta_r = \frac{1}{24}$ in $\sum \varepsilon_n$, and the numbers $n_r = 2^r \cdot 9^{K_{r-1}}$ grow fast enough to absorb the $\ell^1$ Fourier complexity of all earlier blocks. We approximate the indicator of $\mathbb{R} \setminus (-\delta, \delta) \pmod 1$ by a Fej\'er-convolved trapezoid trigonometric polynomial $1 - u_{\delta, L}$ with $\ell^1$ Fourier norm at most $9$, uniformly for $\delta \le \frac{1}{48}$ and $L \ge 1$ (Section~\ref{sec:fejer}). Next, we remove sign-duplicate directions using the monotonicity of $(\varepsilon_n)$ and $E_{-\psi} = E_\psi$, and apply Bernoulli's inequality so that the drop in planar average across block $r$ comes only from $1$-vector resonances $\omega + \ell\psi_i = 0$ ($\ell \ne 0$), with at most one pair $(i, \ell)$ per prior frequency $\omega$. This keeps the planar average at least $2^{-m}$, whereas any cover forces values strictly below $2^{-m-1}$ pointwise for large $L$ (Sections~\ref{sec:mean}--\ref{sec:proof}).
+
+\begin{lemma}[Properties of $(\varepsilon_n)$]\label{lem:seq}
+For all $r \ge 1$, $n_r \ge 2$, $0 < \delta_r \le \frac{1}{48}$, and $\delta_{r+1} < \delta_r$. Consequently $0 < \varepsilon_{n+1} \le \varepsilon_n \le \frac{1}{48}$ for all $n \ge 1$, and $\sum_{n=1}^{K_m} \varepsilon_n = \frac{m}{24}$ for every $m \ge 0$, so $\sum_{n=1}^\infty \varepsilon_n = \infty$.
+\end{lemma}
+
+\begin{proof}
+For $r \ge 1$, $2^r \ge 2$ and $9^{K_{r-1}} \ge 1$, so $n_r \ge 2$ and $0 < \delta_r = \frac{1}{24 n_r} \le \frac{1}{48}$. Since $K_r = K_{r-1} + n_r > K_{r-1}$, we have $n_{r+1} = 2^{r+1}\cdot 9^{K_r} > 2^r \cdot 9^{K_{r-1}} = n_r$ and hence $\delta_{r+1} < \delta_r$. Because $K_r$ is strictly increasing with $K_0 = 0$, every $n \ge 1$ lies in a unique interval $(K_{r(n)-1}, K_{r(n)}]$ with $r(n) \le r(n+1)$, giving $\varepsilon_{n+1} = \delta_{r(n+1)} \le \delta_{r(n)} = \varepsilon_n$. Finally, $\sum_{n=1}^{K_0} \varepsilon_n = 0$ and $\sum_{n=1}^{K_m} \varepsilon_n = \sum_{n=1}^{K_{m-1}} \varepsilon_n + n_m \delta_m = \frac{m-1}{24} + \frac{1}{24} = \frac{m}{24}$ by induction on $m$, so the partial sums are unbounded.
+\end{proof}
+
+\section{Fej\'er-smoothed trapezoid polynomials}\label{sec:fejer}
+
+Fix $\delta \in (0, \frac{1}{48}]$ (so $4\delta \le \frac{1}{12} < \frac{1}{2}$). For $t \in \mathbb{R}$, set $\rho(t) := t - \lfloor t + \frac{1}{2}\rfloor \in [-\frac{1}{2}, \frac{1}{2})$ and define
+\[
+  v_{2\delta}(t) \;:=\; \min\!\Bigl(1,\, \max\!\Bigl(0,\, 2 - \frac{|\rho(t)|}{2\delta}\Bigr)\Bigr).
+\]
+For $m \in \mathbb{Z}$, $\rho(t + m) = \rho(t)$, so $v_{2\delta}$ is $1$-periodic with $0 \le v_{2\delta} \le 1$. On $(-\frac{1}{2}, \frac{1}{2})$, $\rho(x) = x$; on $(\frac{1}{4}, \frac{3}{4})$, $|\rho(x)| > \frac{1}{4} > 4\delta$ so $v_{2\delta}(x) = 0$. Hence $v_{2\delta}$ is continuous on $\mathbb{R}$. Also $|\rho(-t)| = |\rho(t)|$ for all $t \in \mathbb{R}$ (if $t + \frac{1}{2} = m \in \mathbb{Z}$, both equal $\frac{1}{2}$; if $m < t + \frac{1}{2} < m + 1$, then $\lfloor -t + \frac{1}{2}\rfloor = -m$ and $\rho(-t) = -\rho(t)$), so $v_{2\delta}(-t) = v_{2\delta}(t)$. For $k \in \mathbb{Z}$, define
+\[
+  \widehat{v}_{2\delta}(k) \;:=\; \int_{-1/2}^{1/2} v_{2\delta}(x)\cos(2\pi k x)\,dx.
+\]
+
+\begin{lemma}[Fourier bounds for $v_{2\delta}$]\label{lem:vhat}
+For every $\delta \in (0, \frac{1}{48}]$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item $\widehat{v}_{2\delta}(-k) = \widehat{v}_{2\delta}(k)$, $\widehat{v}_{2\delta}(0) = 6\delta$, and $\widehat{v}_{2\delta}(k) = \dfrac{\cos(4\pi k\delta) - \cos(8\pi k\delta)}{4\pi^2 k^2 \delta}$ for $k \ne 0$.
+\item $|\widehat{v}_{2\delta}(k)| \le 6\delta$ for all $k \in \mathbb{Z}$, and $|\widehat{v}_{2\delta}(k)| \le \dfrac{1}{2\pi^2 k^2 \delta}$ for all $k \in \mathbb{Z} \setminus \{0\}$.
+\item $\sum_{k=-L}^L |\widehat{v}_{2\delta}(k)| \le 8$ for every integer $L \ge 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Evenness of $\cos$ gives $\widehat{v}_{2\delta}(-k) = \widehat{v}_{2\delta}(k)$, and evenness of $x \mapsto v_{2\delta}(x)\cos(2\pi k x)$ gives
+\[
+  \widehat{v}_{2\delta}(k) \;=\; 2\int_0^{2\delta} \cos(2\pi k x)\,dx + 2\int_{2\delta}^{4\delta} \Bigl(2 - \frac{x}{2\delta}\Bigr)\cos(2\pi k x)\,dx.
+\]
+For $k = 0$, this evaluates to $2\bigl(2\delta + [2x - \frac{x^2}{4\delta}]_{2\delta}^{4\delta}\bigr) = 6\delta$. For $k \ne 0$, put $\omega = 2\pi k \ne 0$. Differentiating $F_1(x) := \frac{\sin(\omega x)}{\omega}$ and $F_2(x) := (2 - \frac{x}{2\delta})\frac{\sin(\omega x)}{\omega} - \frac{\cos(\omega x)}{2\delta \omega^2}$ gives $F_1'(x) = \cos(\omega x)$ and $F_2'(x) = (2 - \frac{x}{2\delta})\cos(\omega x)$, so by the Fundamental Theorem of Calculus,
+\[
+  \widehat{v}_{2\delta}(k) \;=\; 2\bigl(F_1(2\delta) - F_1(0) + F_2(4\delta) - F_2(2\delta)\bigr) \;=\; \frac{\cos(4\pi k\delta) - \cos(8\pi k\delta)}{4\pi^2 k^2 \delta}.
+\]
+
+(ii) Since $v_{2\delta} \ge 0$ and $|\cos(2\pi k x)| \le 1$, $|\widehat{v}_{2\delta}(k)| \le \int_{-1/2}^{1/2} v_{2\delta}(x)\,dx = \widehat{v}_{2\delta}(0) = 6\delta$. For $k \ne 0$, $|\cos(4\pi k\delta) - \cos(8\pi k\delta)| \le 2$ gives $|\widehat{v}_{2\delta}(k)| \le \frac{1}{2\pi^2 k^2 \delta}$.
+
+(iii) Let $M := \lfloor \frac{1}{2\delta}\rfloor$. Since $\delta \le \frac{1}{48}$, $M \ge 24$, $M \le \frac{1}{2\delta}$, and $M > \frac{1}{2\delta} - 1 = \frac{1 - 2\delta}{2\delta} \ge \frac{23}{48\delta} > \frac{1}{3\delta}$. Using evenness and $N := \max(M, L)$,
+\[
+  \sum_{k=-L}^L |\widehat{v}_{2\delta}(k)| \;\le\; |\widehat{v}_{2\delta}(0)| + 2\sum_{k=1}^M 6\delta + 2\sum_{k=M+1}^N \frac{1}{2\pi^2 k^2 \delta}.
+\]
+Here $(2M + 1)6\delta \le (\frac{1}{\delta} + 1)6\delta = 6 + 6\delta \le \frac{49}{8}$. For $k \ge M + 1 \ge 2$, $\frac{1}{k^2} \le \frac{1}{(k-1)k} = \frac{1}{k-1} - \frac{1}{k}$, so the tail sum telescopes to at most $\frac{1}{\pi^2 \delta}(\frac{1}{M} - \frac{1}{N}) \le \frac{1}{\pi^2 \delta M} < \frac{3}{\pi^2} < \frac{1}{3}$ (since $\pi > 3$). Adding gives $\frac{49}{8} + \frac{1}{3} = \frac{155}{24} < 8$.
+\end{proof}
+
+For an integer $L \ge 1$ and $s \in \mathbb{R}$, define the Fej\'er kernel and smoothed trapezoid
+\[
+  K_L(s) \;:=\; \sum_{k=-L}^L \Bigl(1 - \frac{|k|}{L+1}\Bigr)\cos(2\pi k s), \qquad
+  u_{\delta, L}(t) \;:=\; \int_{-1/2}^{1/2} v_{2\delta}(t - s) K_L(s)\,ds,
+\]
+and set $c_{\delta, L}(k) := \bigl(1 - \frac{|k|}{L+1}\bigr)\widehat{v}_{2\delta}(k)$ and $\tilde{c}_{\delta, L}(k) := \mathbf{1}_{k=0} - c_{\delta, L}(k)$ for $-L \le k \le L$.
+
+\begin{lemma}[Properties of $K_L$ and $u_{\delta, L}$]\label{lem:fejer}
+For every $\delta \in (0, \frac{1}{48}]$ and integer $L \ge 1$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item $K_L(s) = \frac{1}{L+1}\bigl|\sum_{j=0}^L e^{2\pi i j s}\bigr|^2 \ge 0$ for all $s \in \mathbb{R}$, $\int_{-1/2}^{1/2} K_L(s)\,ds = 1$, and $K_L(s) \le \frac{1}{4(L+1)s^2}$ for $0 < |s| \le \frac{1}{2}$.
+\item For all $t \in \mathbb{R}$, $0 \le u_{\delta, L}(t) \le 1$, and as complex sums,
+\[
+  u_{\delta, L}(t) \;=\; \sum_{k=-L}^L c_{\delta, L}(k) e^{2\pi i k t}, \qquad
+  1 - u_{\delta, L}(t) \;=\; \sum_{k=-L}^L \tilde{c}_{\delta, L}(k) e^{2\pi i k t}.
+\]
+\item $c_{\delta, L}(0) = 6\delta$, $|c_{\delta, L}(k)| \le 6\delta$ for $|k| \le L$, and $\sum_{k=-L}^L |\tilde{c}_{\delta, L}(k)| \le 9$.
+\item If $t \in \mathbb{R}$ and $m \in \mathbb{Z}$ satisfy $|t - m| < \delta$, then $1 - u_{\delta, L}(t) \le \dfrac{1}{2(L+1)\delta}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Taking the real part of $\bigl(\sum_{j=0}^L e^{2\pi i j s}\bigr)\bigl(\sum_{j'=0}^L e^{-2\pi i j' s}\bigr)$ and grouping pairs $(j, j') \in \{0,\dots,L\}^2$ by $k = j - j'$ (which occurs $L + 1 - |k|$ times for $|k| \le L$) gives $\bigl|\sum_{j=0}^L e^{2\pi i j s}\bigr|^2 = (L + 1)K_L(s) \ge 0$. Since $\int_{-1/2}^{1/2} \cos(2\pi k s)\,ds$ equals $1$ at $k = 0$ and $\frac{\sin(\pi k) - \sin(-\pi k)}{2\pi k} = 0$ for $k \ne 0$, $\int_{-1/2}^{1/2} K_L(s)\,ds = 1$. For $0 < |s| \le \frac{1}{2}$, $|e^{2\pi i s} - 1| = |e^{\pi i s}(e^{\pi i s} - e^{-\pi i s})| = 2|\sin(\pi s)| \ge 4|s| > 0$ by Jordan's inequality $|\sin x| \ge \frac{2}{\pi}|x|$ on $|x| \le \frac{\pi}{2}$. Summing the geometric series gives $\bigl|\sum_{j=0}^L e^{2\pi i j s}\bigr| = \frac{|e^{2\pi i(L+1)s} - 1|}{|e^{2\pi i s} - 1|} \le \frac{2}{4|s|} = \frac{1}{2|s|}$, so $K_L(s) \le \frac{1}{4(L+1)s^2}$.
+
+(ii) Since $0 \le v_{2\delta} \le 1$ and $K_L \ge 0$ has unit integral, $0 \le u_{\delta, L}(t) \le 1$. Substituting the definition of $K_L$, changing variables $x = t - s$, and shifting the $1$-periodic integrand $x \mapsto v_{2\delta}(x)\cos(2\pi k(t - x))$ from $[t - \frac{1}{2}, t + \frac{1}{2}]$ to $[-\frac{1}{2}, \frac{1}{2}]$ gives
+\[
+  \int_{-1/2}^{1/2} v_{2\delta}(t - s)\cos(2\pi k s)\,ds \;=\; \int_{-1/2}^{1/2} v_{2\delta}(x)\cos(2\pi k t - 2\pi k x)\,dx \;=\; \widehat{v}_{2\delta}(k)\cos(2\pi k t),
+\]
+where $\int_{-1/2}^{1/2} v_{2\delta}(x)\sin(2\pi k x)\,dx = 0$ by oddness. Hence $u_{\delta, L}(t) = \sum_{k=-L}^L c_{\delta, L}(k)\cos(2\pi k t)$. Because $c_{\delta, L}(-k) = c_{\delta, L}(k) \in \mathbb{R}$, $\sum_{k=-L}^L c_{\delta, L}(k)\sin(2\pi k t) = 0$, giving both complex-exponential formulas.
+
+(iii) Since $0 \le 1 - \frac{|k|}{L+1} \le 1$, Lemma~\ref{lem:vhat} gives $c_{\delta, L}(0) = 6\delta$, $|c_{\delta, L}(k)| \le |\widehat{v}_{2\delta}(k)| \le 6\delta$, and $\sum_{|k|\le L} |\tilde{c}_{\delta, L}(k)| = (1 - 6\delta) + \sum_{1 \le |k| \le L} |c_{\delta, L}(k)| \le 1 + \sum_{|k|\le L} |\widehat{v}_{2\delta}(k)| \le 9$.
+
+(iv) Put $t' := t - m \in (-\delta, \delta)$; by $1$-periodicity of $v_{2\delta}$, $u_{\delta, L}(t) = u_{\delta, L}(t')$. For $|s| \le \delta$, $|t' - s| < 2\delta < \frac{1}{2}$, so $v_{2\delta}(t' - s) = 1$. Using $\int_{-1/2}^{1/2} K_L(s)\,ds = 1$, $1 - v_{2\delta} \le 1$, and part~(i),
+\[
+  1 - u_{\delta, L}(t') \;=\; \int_{-1/2}^{1/2} (1 - v_{2\delta}(t' - s))K_L(s)\,ds \;\le\; 2\int_\delta^{1/2} \frac{ds}{4(L+1)s^2} \;=\; \frac{\delta^{-1} - 2}{2(L+1)} \;\le\; \frac{1}{2(L+1)\delta}. \qedhere
+\]
+\end{proof}
+
+\section{Planar square average of finite trigonometric polynomials}\label{sec:mean}
+
+For continuous $F \colon \mathbb{C} \to \mathbb{R}$ and $T > 0$, set $M_T(F) := (2T)^{-2}\int_{-T}^T \int_{-T}^T F(x + iy)\,dx\,dy$.
+
+\begin{lemma}[Planar average]\label{lem:mean}
+Let $I$ be a finite set, $a \colon I \to \mathbb{R}$, and $\omega \colon I \to \mathbb{C}$, and suppose $P \colon \mathbb{C} \to \mathbb{R}$ satisfies $P(z) = \sum_{\alpha \in I} a(\alpha)e^{2\pi i \RePt(\omega(\alpha) z)}$ for all $z \in \mathbb{C}$. Then
+\[
+  \mathcal{M}(P) \;:=\; \lim_{T \to \infty} M_T(P) \;=\; \sum_{\substack{\alpha \in I \\ \omega(\alpha) = 0}} a(\alpha).
+\]
+In particular, if $P_1 \le P_2$ pointwise on $\mathbb{C}$ then $\mathcal{M}(P_1) \le \mathcal{M}(P_2)$, and if $P_1 \le B$ on $\mathbb{C}$ then $\mathcal{M}(P_1) \le B$.
+\end{lemma}
+
+\begin{proof}
+Taking real parts gives $P(z) = \sum_{\alpha \in I} a(\alpha)\cos(2\pi \RePt(\omega(\alpha) z))$. For $\omega = u + iv$ ($u, v \in \mathbb{R}$) and $z = x + iy$, $\cos(2\pi(ux - vy)) = \cos(2\pi ux)\cos(2\pi vy) + \sin(2\pi ux)\sin(2\pi vy)$. Since $\int_{-T}^T \sin(2\pi ux)\,dx = 0$ by oddness, $M_T\bigl(\cos(2\pi\RePt(\omega\,\cdot\,))\bigr) = I_T(u)I_T(v)$, where $I_T(\lambda) := (2T)^{-1}\int_{-T}^T \cos(2\pi\lambda t)\,dt$ equals $1$ if $\lambda = 0$ and $\frac{\sin(2\pi\lambda T)}{2\pi\lambda T}$ if $\lambda \ne 0$. Always $|I_T(\lambda)| \le 1$, and $|I_T(\lambda)| \le \frac{1}{2\pi|\lambda|T} \to 0$ when $\lambda \ne 0$. Thus $I_T(u)I_T(v) \to \mathbf{1}_{\omega = 0}$ as $T \to \infty$, and linearity over $I$ yields the limit formula; monotonicity of $M_T$ gives the comparison bounds in the limit.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Lemma~\ref{lem:seq}, $(\varepsilon_n)_{n=1}^\infty$ is positive, non-increasing, and has divergent sum. Suppose for contradiction that $\bigcup_{n=1}^N E_{\psi_n}(\varepsilon_n) = \mathbb{C}$ for some $N \ge 1$ and $\psi_1, \dots, \psi_N \in S^1$. Choose $m \ge 1$ with $N \le K_m$ (for instance $m = N$, since $K_r \ge 2r$). For each $1 \le r \le m$, define
+\[
+  B_r \;:=\; \bigl\{i \in \{1, \dots, N\} : K_{r-1} < i \le K_r \text{ and } \psi_j \ne \pm\psi_i \text{ for all } 1 \le j < i\bigr\}.
+\]
+Then $|B_r| \le K_r - K_{r-1} = n_r$, $\varepsilon_i = \delta_r$ for $i \in B_r$, and if $i_1, i_2 \in B_r$ satisfy $\psi_{i_1} = \pm\psi_{i_2}$ then $i_1 = i_2$. Moreover, $\bigcup_{r=1}^m \bigcup_{i \in B_r} E_{\psi_i}(\delta_r) = \mathbb{C}$: given $z \in \mathbb{C}$, pick $n \le N$ with $z \in E_{\psi_n}(\varepsilon_n)$ and let $j \le n$ be minimal with $\psi_j = \pm\psi_n$; then $j \in B_{r(j)}$ with $1 \le r(j) \le m$, $\varepsilon_n \le \varepsilon_j = \delta_{r(j)}$, and $E_{-\theta}(\eta) = E_\theta(\eta)$ (negating the integer witness $k$) gives $z \in E_{\psi_n}(\varepsilon_n) = E_{\psi_j}(\varepsilon_n) \subseteq E_{\psi_j}(\delta_{r(j)})$.
+
+Set $L := 2^m \cdot 24 n_m = 2^m/\delta_m \ge 1$. Define $W_0(z) := 1$ and, for $1 \le r \le m$,
+\[
+  W_r(z) \;:=\; W_{r-1}(z) \prod_{i \in B_r} \bigl(1 - u_{\delta_r, L}(\RePt(\psi_i z))\bigr) \in [0, 1].
+\]
+Put $U_r := \bigsqcup_{t=1}^r B_t$ ($|U_r| \le K_r$). By Lemma~\ref{lem:fejer}(ii)--(iii), expanding the product expresses $W_r(z) = \sum_{\mathbf{k} \in \Lambda_r} a_r(\mathbf{k}) e^{2\pi i \RePt(\omega_r(\mathbf{k}) z)}$ over $\Lambda_r := \{-L,\dots,L\}^{U_r}$, where $a_r(\mathbf{k}) := \prod_{t=1}^r \prod_{i \in B_t} \tilde{c}_{\delta_t, L}(\mathbf{k}_i) \in \mathbb{R}$, $\omega_r(\mathbf{k}) := \sum_{i \in U_r} \mathbf{k}_i \psi_i$, and $\sum_{\mathbf{k} \in \Lambda_r} |a_r(\mathbf{k})| \le 9^{|U_r|} \le 9^{K_r}$.
+
+We prove $\mathcal{M}(W_r) \ge 2^{-r}$ for $0 \le r \le m$ by induction on $r$. For $r = 0$, $\mathcal{M}(W_0) = 1$. For $1 \le r \le m$, assume $\mathcal{M}(W_{r-1}) \ge 2^{-(r-1)} > 0$. By finite induction, $\prod_{i \in B_r}(1 - x_i) \ge 1 - \sum_{i \in B_r} x_i$ for all $x_i \in [0,1]$; applying this to $x_i = u_{\delta_r, L}(\RePt(\psi_i z)) \in [0,1]$, multiplying by $W_{r-1}(z) \ge 0$, and applying Lemma~\ref{lem:mean} gives
+\[
+  \mathcal{M}(W_r) \;\ge\; \mathcal{M}(W_{r-1}) - \sum_{i \in B_r} \sum_{\mathbf{k} \in \Lambda_{r-1}} \sum_{\substack{\ell = -L \\ \omega_{r-1}(\mathbf{k}) + \ell\psi_i = 0}}^L a_{r-1}(\mathbf{k})\,c_{\delta_r, L}(\ell).
+\]
+Splitting at $\ell = 0$, Lemma~\ref{lem:fejer}(iii) and Lemma~\ref{lem:mean} bound the $\ell = 0$ terms by $|B_r|\,c_{\delta_r, L}(0)\,\mathcal{M}(W_{r-1}) \le n_r(6\delta_r)\mathcal{M}(W_{r-1}) = \frac{1}{4}\mathcal{M}(W_{r-1})$. For $\ell \ne 0$, fix $\omega \in \mathbb{C}$ and suppose two pairs $(i_1, \ell_1)$ and $(i_2, \ell_2)$ in $B_r \times (\{-L,\dots,L\}\setminus\{0\})$ satisfy $\omega + \ell_s \psi_{i_s} = 0$. Then $\ell_1 \psi_{i_1} = -\omega = \ell_2 \psi_{i_2}$; taking moduli gives $|\ell_1| = |\ell_2|$, so $\ell_1 = \pm\ell_2$ and $\psi_{i_1} = \pm\psi_{i_2}$, forcing $i_1 = i_2$ (and $\ell_1 = -\ell_2$ would give $2\ell_1\psi_{i_1} = 0$, impossible as $\ell_1 \ne 0$ and $|\psi_{i_1}| = 1$). Thus at most one such pair $(i, \ell)$ exists for each $\mathbf{k} \in \Lambda_{r-1}$, so the $\ell \ne 0$ sum has absolute value at most
+\[
+  \sum_{\mathbf{k} \in \Lambda_{r-1}} |a_{r-1}(\mathbf{k})| \cdot 6\delta_r \;\le\; \frac{9^{K_{r-1}}}{4 n_r} \;=\; \frac{9^{K_{r-1}}}{4 \cdot 2^r \cdot 9^{K_{r-1}}} \;=\; \frac{1}{4 \cdot 2^r}.
+\]
+Hence $\mathcal{M}(W_r) \ge \frac{3}{4}\mathcal{M}(W_{r-1}) - \frac{1}{4\cdot 2^r} \ge \frac{3}{4}\cdot 2^{-(r-1)} - \frac{1}{4\cdot 2^r} = \frac{5}{4}\cdot 2^{-r} > 2^{-r}$, completing the induction.
+
+In particular, $\mathcal{M}(W_m) \ge 2^{-m}$. On the other hand, for every $z \in \mathbb{C}$, pick $1 \le r_0 \le m$ and $i_0 \in B_{r_0}$ with $z \in E_{\psi_{i_0}}(\delta_{r_0})$. Because all factors of $W_m(z)$ lie in $[0,1]$ and $\delta_{r_0} \ge \delta_m$, Lemma~\ref{lem:fejer}(iv) yields
+\[
+  W_m(z) \;\le\; 1 - u_{\delta_{r_0}, L}(\RePt(\psi_{i_0} z)) \;\le\; \frac{1}{2(L+1)\delta_{r_0}} \;<\; \frac{1}{2L\delta_m} \;=\; 2^{-m-1}
+\]
+for all $z \in \mathbb{C}$. By Lemma~\ref{lem:mean}, $\mathcal{M}(W_m) \le 2^{-m-1}$, contradicting $\mathcal{M}(W_m) \ge 2^{-m}$.
+\end{proof}
+
+\section*{Verification and Acknowledgments}
+AI tools alongside formal and computational checks were used in working out and verifying the results in this note.
+
+\begin{thebibliography}{9}
+
+\bibitem{Li26}
+S.~Li, \emph{Quasipolynomial pyjamas}, preprint (2026), \href{https://arxiv.org/abs/2611.26622}{arXiv:2611.26622}.
+
+\bibitem{LeanRepo}
+Companion Lean~4 formalization, \url{https://github.com/linh-math-proofs/li-2611-26622-p51}.
+
+\end{thebibliography}
+
+\end{document}
