@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this work or its formalization, please cite it as below."
 title: "A Divergent-Series Counterexample to the Shrinking Pyjama Problem"
+version: "1.0.0"
 type: software
 authors:
   - given-names: "Linh V. H."
@@ -18,6 +19,10 @@ keywords:
 references:
   - type: article
     title: "Quasipolynomial pyjamas"
+    authors:
+      - given-names: "Sida"
+        family-names: "Li"
+    year: 2026
     identifiers:
       - type: other
         value: "arXiv:2611.26622"
